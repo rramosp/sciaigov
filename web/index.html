@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>SciAIGov · FDL.ai Scientific AI Asset Governance</title>
+  <link rel="stylesheet" href="/_app/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="topbar" role="banner">
+      <div class="topbar-inner">
+        <div class="brand">
+          <a href="https://fdl.ai" target="_blank" rel="noopener" class="brand-logo-link" title="Frontier Development Lab (fdl.ai)">
+            <img
+              src="/_app/fdl-logo.webp"
+              alt="FDL.ai — Frontier Development Lab"
+              class="fdl-logo"
+              width="64"
+              height="40"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </a>
+          <span class="brand-divider" aria-hidden="true"></span>
+          <div>
+            <div class="brand-title">SciAIGov <span class="brand-tag">FDL.AI</span></div>
+            <div class="brand-sub">Mission Control · Scientific AI Asset Governance</div>
+          </div>
+        </div>
+
+        <nav class="main-nav" aria-label="Primary workspaces">
+          <button class="nav-btn active" data-tab="registry">Registry</button>
+          <button class="nav-btn" data-tab="studio">Authoring Studio</button>
+          <button class="nav-btn" data-tab="workbench">Review Workbench <span id="nav-pr-badge" class="pill-count" hidden>0</span></button>
+          <button class="nav-btn" data-tab="governance">Governance</button>
+          <button class="nav-btn" data-tab="future">Future Assets</button>
+        </nav>
+
+        <div class="topbar-actions">
+          <button id="theme-toggle" class="btn btn-ghost btn-sm" title="Toggle dark/light theme" aria-label="Toggle theme">
+            ☀ / ☾
+          </button>
+          <div id="user-chip" class="user-chip"></div>
+        </div>
+      </div>
+
+      <div id="persona-banner" class="persona-banner" hidden>
+        <div class="persona-inner">
+          <span class="persona-warn">⚡ DEV PERSONA SWITCHER ACTIVE</span>
+          <label for="persona-select" class="sr-only">Active test persona</label>
+          <select id="persona-select" class="input input-sm"></select>
+          <span id="persona-roles" class="muted mono-xs"></span>
+        </div>
+      </div>
+    </header>
+
+    <main id="workspace-root" class="workspace-root" role="main">
+      <div class="loading-state">Initializing Mission Control telemetry…</div>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+      <div class="footer-inner">
+        <span>SciAIGov v0.5.0 · Styled for <strong>fdl.ai</strong> · Serverless Cloud Run + BigQuery + Per-Community GitOps</span>
+        <span class="mono-xs">
+          <a href="/api/mcp/v0.1/servers" target="_blank" rel="noopener">MCP Registry v0.1 JSON</a> ·
+          <a href="/assets/helio-physics/skill/index.json?maturity=public" target="_blank" rel="noopener">Helio Skills Index</a> ·
+          <a href="/assets/lunar-mission-planning/skill/index.json?maturity=public" target="_blank" rel="noopener">Lunar Skills Index</a> ·
+          <a href="/docs" target="_blank" rel="noopener">OpenAPI Docs</a>
+        </span>
+      </div>
+    </footer>
+  </div>
+
+  <dialog id="asset-dialog" class="modal-dialog modal-xl" closedby="any" aria-labelledby="dialog-title"></dialog>
+  <dialog id="action-dialog" class="modal-dialog modal-md" closedby="any" aria-labelledby="action-dialog-title"></dialog>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="/_app/app.js"></script>
+</body>
+</html>

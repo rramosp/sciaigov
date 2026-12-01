@@ -1,0 +1,62 @@
+# SciAIGov Single-Environment Configuration
+# Copy to config.yaml and customize for your GCP project and GitHub App.
+
+gcp:
+  project_id: my-sciaigov-project
+  region: us-central1
+  service_name: sciaigov
+  artifact_registry_repo: sciaigov
+  bigquery_dataset: sciaigov
+  bigquery_location: US
+  runtime_service_account: sa-sciaigov
+  min_instances: 0
+  max_instances: 5
+
+github:
+  organization: my-github-org # Or personal GitHub handle for solo testing
+  repo_prefix: sciaigov-
+  default_repo_visibility: private # private | public
+  app_id: ""
+  client_id: ""
+  installation_id: ""
+
+auth:
+  bootstrap_admin_github: your-github-handle
+  dev_persona_switcher: true # Enables solo testing of all 5 roles & 3-reviewer quorums; set false for shared deployments
+
+validation:
+  enable_sandbox_cloud_build: false # Set true to run remote Cloud Build + Trivy scans on sandbox Dockerfiles
+  max_file_size_bytes: 5242880 # 5 MiB guard preventing large binary commits to Git
+
+platform_policy_floor:
+  allow_fast_track_public: true
+  min_peer_approvals:
+    UNDER_DEVELOPMENT->DRAFT: 0
+    DRAFT->UNDER_REVIEW: 0
+    UNDER_REVIEW->COMMUNITY: 1
+    UNDER_REVIEW->PUBLIC: 2
+    COMMUNITY->PUBLIC: 2
+    DEPRECATED->COMMUNITY: 1
+    DEPRECATED->PUBLIC: 2
+
+initial_communities:
+  - slug: helio-physics
+    name: Heliophysics
+    description: Solar physics, space weather, CME forecasting, and magnetosphere AI assets.
+    accent_color: "#FFB020"
+    default_review_quorums:
+      UNDER_REVIEW->COMMUNITY: 3
+      UNDER_REVIEW->PUBLIC: 3
+      COMMUNITY->PUBLIC: 3
+      DEPRECATED->COMMUNITY: 3
+      DEPRECATED->PUBLIC: 3
+  - slug: lunar-mission-planning
+    name: Lunar Mission Planning
+    description: Lunar PSR mapping, trajectory/traverse planning, and autonomous mission AI assets.
+    accent_color: "#00D1FF"
+    default_review_quorums:
+      UNDER_REVIEW->COMMUNITY: 3
+      UNDER_REVIEW->PUBLIC: 3
+      COMMUNITY->PUBLIC: 3
+      DEPRECATED->COMMUNITY: 3
+      DEPRECATED->PUBLIC: 3
